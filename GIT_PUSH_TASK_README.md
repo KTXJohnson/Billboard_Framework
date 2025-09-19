@@ -31,7 +31,7 @@ python git_push_task.py
 To specify a custom commit message:
 
 ```bash
-python git_push_task.py --message "Your commit message here"
+python git_push_task.py --message "origin main"
 ```
 
 ### Push to Remote Repository
