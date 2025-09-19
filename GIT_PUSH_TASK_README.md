@@ -55,7 +55,7 @@ python git_push_task.py --remote "https://github.com/username/Billboard_Framewor
 To run the script on a different directory:
 
 ```bash
-python git_push_task.py --directory "C:\path\to\your\directory"
+python git_push_task.py --directory C:\Users\midwe\PycharmProjects\PythonProject2\Billboard_Framework
 ```
 
 ### All Options Combined
