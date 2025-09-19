@@ -39,7 +39,7 @@ python git_push_task.py --message "Your commit message here"
 To push changes to a remote repository:
 
 ```bash
-python git_push_task.py --remote "https://github.com/username/Billboard_Framework.git"
+python git_push_task.py --remote https://github.com/KTXJohnson/Billboard_Framework.git
 ```
 
 ### Specify Branch
