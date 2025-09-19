@@ -36,10 +36,18 @@ python git_push_task.py --message "origin main"
 
 ### Push to Remote Repository
 
-To push changes to a remote repository:
+To push changes to the official target repository (default):
 
 ```bash
-python git_push_task.py --remote https://github.com/KTXJohnson/Billboard_Framework.git
+python git_push_task.py
+```
+
+This will use the default remote https://github.com/KTXJohnson/Billboard_Framework.git.
+
+To override and push to a different repository:
+
+```bash
+python git_push_task.py --remote https://github.com/username/Billboard_Framework.git
 ```
 
 ### Specify Branch
@@ -97,6 +105,18 @@ The script automatically creates a comprehensive .gitignore file that prevents t
 - **Personal files**: Files marked as personal or in private directories
 
 This ensures that no local or sensitive information is accidentally committed to the repository.
+
+## Post-push execution (GitHub Actions)
+
+A GitHub Actions workflow is included at .github/workflows/billboard_ci.yml. After you push to the main branch, GitHub will automatically:
+
+- Check out the repository
+- Set up Python 3.11
+- Optionally install dependencies from requirements.txt (if present)
+- Run a sanity check
+- Execute Billboard_Framework/post_push_run.py if present; otherwise it will try main.py at the project root
+
+You can manually trigger the workflow from the Actions tab using the "Run workflow" button as well.
 
 ## Troubleshooting
 

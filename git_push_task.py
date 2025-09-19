@@ -4,6 +4,8 @@ import sys
 import argparse
 from datetime import datetime
 
+DEFAULT_REMOTE = "https://github.com/KTXJohnson/Billboard_Framework.git"
+
 def run_command(command, cwd=None):
     """Run a shell command and return the output."""
     try:
@@ -29,6 +31,12 @@ def init_git_repo(directory):
     """Initialize a git repository in the directory."""
     print(f"Initializing git repository in {directory}...")
     run_command("git init", cwd=directory)
+    # Ensure default branch is 'main'
+    try:
+        run_command("git branch -M main", cwd=directory)
+    except SystemExit:
+        # If renaming fails (e.g., no commits yet), it's okay; it will be set after first commit
+        pass
     print("Git repository initialized successfully.")
 
 def create_gitignore(directory):
@@ -219,15 +227,32 @@ def main():
     # Commit changes
     commit_changes(directory, args.message)
 
-    # Configure remote if URL is provided
+    # Determine remote URL
+    repo_dir_default = os.path.dirname(os.path.abspath(__file__))
     if args.remote:
-        configure_remote(directory, args.remote)
-
-        # Push to remote
-        push_to_remote(directory, args.branch)
+        remote_url = args.remote
     else:
-        print("No remote URL provided. Skipping push to remote.")
-        print("To push changes later, run this script with the --remote argument.")
+        # Only default to the preset remote when operating on the script's own directory
+        if os.path.abspath(directory) == repo_dir_default:
+            remote_url = DEFAULT_REMOTE
+        else:
+            remote_url = None
+
+    # Ensure branch is 'main' before first push (in case of fresh repo)
+    try:
+        run_command("git branch -M main", cwd=directory)
+    except SystemExit:
+        pass
+
+    # Configure remote and push
+    if remote_url:
+        configured = configure_remote(directory, remote_url)
+        if configured:
+            push_to_remote(directory, args.branch)
+        else:
+            print("Failed to configure remote. Skipping push.")
+    else:
+        print("No remote URL provided and no default available. Skipping push to remote.")
 
 if __name__ == "__main__":
     main()
